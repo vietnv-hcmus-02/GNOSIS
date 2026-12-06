@@ -1,0 +1,39 @@
+<section>
+  <div class="toolbar">
+    <input
+      [formControl]="search"
+      type="search"
+      aria-label="Search knowledge"
+      placeholder="Search knowledge..."
+    />
+    <a routerLink="/knowledge/new">Create Knowledge</a>
+  </div>
+
+  @if (loading()) {
+    <p>Loading knowledge...</p>
+  } @else if (error()) {
+    <p role="alert">{{ error() }}</p>
+  } @else if (result()?.items?.length === 0) {
+    <p>No knowledge found.</p>
+  } @else {
+    @for (item of result()?.items ?? []; track item.id) {
+      <article>
+        <a [routerLink]="['/knowledge', item.id]">
+          <h2>{{ item.title }}</h2>
+        </a>
+        @if (item.summary) {
+          <p>{{ item.summary }}</p>
+        }
+        <small>Updated {{ item.updatedAt }}</small>
+      </article>
+    }
+  }
+
+  @if (result() && result()!.totalPages > 1) {
+    <nav class="pagination" aria-label="Pagination">
+      <button type="button" (click)="changePage(page() - 1)" [disabled]="page() === 1">Previous</button>
+      <span>Page {{ page() }} of {{ result()!.totalPages }}</span>
+      <button type="button" (click)="changePage(page() + 1)" [disabled]="page() === result()!.totalPages">Next</button>
+    </nav>
+  }
+</section>

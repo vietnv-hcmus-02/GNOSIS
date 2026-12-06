@@ -1,0 +1,39 @@
+<a [routerLink]="id ? ['/knowledge', id] : ['/knowledge']">Cancel</a>
+<h1>{{ id ? 'Edit Knowledge' : 'Create Knowledge' }}</h1>
+
+@if (loading()) {
+  <p>Loading knowledge...</p>
+} @else {
+  @if (error()) {
+    <p role="alert">{{ error() }}</p>
+  }
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <label>
+      Title
+      <input formControlName="title" maxlength="255" />
+    </label>
+    @if (form.controls.title.touched && form.controls.title.invalid) {
+      <small role="alert">Title is required and may contain at most 255 characters.</small>
+    }
+
+    <label>
+      Summary
+      <input formControlName="summary" />
+    </label>
+
+    <label>
+      Markdown content
+      <textarea formControlName="content" rows="16"></textarea>
+    </label>
+
+    <section class="preview">
+      <h2>Preview</h2>
+      <markdown [data]="form.controls.content.value"></markdown>
+    </section>
+
+    <button type="submit" [disabled]="saving()">
+      {{ saving() ? 'Saving...' : 'Save' }}
+    </button>
+    <button type="button" (click)="cancel()">Cancel</button>
+  </form>
+}

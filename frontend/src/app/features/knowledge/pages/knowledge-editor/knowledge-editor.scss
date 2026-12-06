@@ -1,0 +1,21 @@
+form,
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+form {
+  gap: 1rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.preview {
+  border: 1px solid #ddd;
+  padding: 1rem;
+}

@@ -1,0 +1,18 @@
+.toolbar {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+article {
+  border-bottom: 1px solid #ddd;
+  padding: 1rem 0;
+}
+
+.pagination {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 1.5rem;
+}

@@ -1,0 +1,18 @@
+@import 'prismjs/themes/prism.css';
+
+.app-header {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #ddd;
+}
+
+.app-header a {
+  color: #17233c;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.app-main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}

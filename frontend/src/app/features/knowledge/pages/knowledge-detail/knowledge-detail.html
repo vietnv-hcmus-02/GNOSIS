@@ -1,0 +1,20 @@
+@if (loading()) {
+  <p>Loading knowledge...</p>
+} @else if (error()) {
+  <p role="alert">{{ error() }}</p>
+} @else if (knowledge(); as item) {
+  <a routerLink="/knowledge">Back to Knowledge</a>
+  <h1>{{ item.title }}</h1>
+  @if (item.summary) {
+    <p class="summary">{{ item.summary }}</p>
+  }
+  <markdown [data]="item.content"></markdown>
+  <p>
+    <small>Created {{ item.createdAt }}</small><br />
+    <small>Updated {{ item.updatedAt }}</small>
+  </p>
+  <a [routerLink]="['/knowledge', item.id, 'edit']">Edit</a>
+  <button type="button" (click)="delete()" [disabled]="deleting()">
+    {{ deleting() ? 'Deleting...' : 'Delete' }}
+  </button>
+}

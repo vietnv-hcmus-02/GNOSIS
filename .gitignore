@@ -39,3 +39,9 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+backend/.env
+frontend/.env
+.env
+
+# mac
+.DS_Store

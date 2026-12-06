@@ -1,0 +1,55 @@
+scalar DateTime
+
+enum SortOrder {
+  ASC
+  DESC
+}
+
+type Knowledge {
+  id: ID!
+  title: String!
+  summary: String
+  content: String!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type KnowledgePage {
+  items: [Knowledge!]!
+  totalItems: Int!
+  page: Int!
+  pageSize: Int!
+  totalPages: Int!
+}
+
+input CreateKnowledgeInput {
+  title: String!
+  summary: String
+  content: String!
+}
+
+input UpdateKnowledgeInput {
+  title: String!
+  summary: String
+  content: String!
+}
+
+type DeleteKnowledgePayload {
+  deletedId: ID!
+}
+
+type Query {
+  knowledge(id: ID!): Knowledge
+  knowledgeList(
+    keyword: String
+    page: Int = 1
+    pageSize: Int = 20
+    sortOrder: SortOrder = DESC
+  ): KnowledgePage!
+}
+
+type Mutation {
+  createKnowledge(input: CreateKnowledgeInput!): Knowledge!
+  updateKnowledge(id: ID!, input: UpdateKnowledgeInput!): Knowledge!
+  deleteKnowledge(id: ID!): DeleteKnowledgePayload!
+}
