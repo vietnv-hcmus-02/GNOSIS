@@ -1,0 +1,33 @@
+{
+  "skills": {
+    "angular": {
+      "commit": "853e97d6ebf741639d4f8af3496f5a814fa08cdd",
+      "computedHash": "d23f154f142f11dfa7cf769ff629bfdc8e959e5232c32c1006a921465950ad40",
+      "skillPath": "skills/angular/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "docker-expert": {
+      "commit": "853e97d6ebf741639d4f8af3496f5a814fa08cdd",
+      "computedHash": "9349fd5c99f7174d33bcf70c08441342fdb07e41c8892c0ac2a4a55303f44304",
+      "skillPath": "skills/docker-expert/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "golang-pro": {
+      "commit": "444980daee47b96633d39c8ac5e92dc6ff26789d",
+      "computedHash": "839da7da14dea039e13538b93a5ee2231e62e2101928c64045f1858df4159f39",
+      "skillPath": "skills/golang-pro/SKILL.md",
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github"
+    },
+    "neo4j-modeling-skill": {
+      "commit": "6f45dec0a80fa4cddb7fa14910ecaf55b20f66f1",
+      "computedHash": "fe1e41c0b7f24a56b767bdcd804c6ab0aba5873c4ae116c8cded32e8cef0dd99",
+      "skillPath": "neo4j-modeling-skill/SKILL.md",
+      "source": "neo4j/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

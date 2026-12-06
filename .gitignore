@@ -8,6 +8,13 @@
 *.so
 *.dylib
 
+#prompt
+roadmap/
+.agents/
+.claude/
+.github/
+skills/
+
 # Test binary, built with `go test -c`
 *.test
 
